@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'"
+    />
+    <title>Plainproof · 校稿</title>
+    <link rel="stylesheet" href="paper.css" />
+  </head>
+  <body>
+    <header>
+      <h1>
+        <svg aria-hidden="true" viewBox="0 0 50 42">
+          <path
+            d="M5 27 12 9 41 9M3 34h37M22 34 43 4 48 7 27 36l-7 3Z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+          />
+          <path d="m22 34 5 2-7 3Z" fill="currentColor" /></svg
+        >Plainproof
+      </h1>
+      <div class="actions">
+        <button id="example" data-en="Example">试读样稿</button>
+        <button id="lang">EN</button>
+        <button id="open" data-en="Open file">打开文件</button>
+        <input id="file" type="file" accept=".md,.txt,.markdown,text/plain,text/markdown" hidden />
+        <button id="save" class="dark" data-en="Save draft ↓">保存稿件 ↓</button>
+      </div>
+    </header>
+    <main>
+      <section class="desk">
+        <div class="bar">
+          <span id="name"></span>
+          <button id="blank" data-en="New">新稿</button>
+          <button id="undo" data-en="Undo">撤销</button>
+          <button id="redo" data-en="Redo">重做</button>
+        </div>
+        <div class="page">
+          <div class="folio" aria-hidden="true">
+            <span data-en="READ ALOUD">朗 读 稿</span><i></i><span>01</span>
+          </div>
+          <div class="writing">
+            <div id="mirror" aria-hidden="true"></div>
+            <textarea
+              id="draft"
+              aria-label="稿件"
+              spellcheck="false"
+              placeholder="在这里写作，或放入一份 TXT、Markdown 文件。"
+              autocorrect="off"
+              autocomplete="off"
+              autocapitalize="off"
+            ></textarea>
+          </div>
+        </div>
+        <footer>
+          <span id="counter"></span
+          ><span data-en="Local only · save before closing">留在本页，关窗前记得保存</span>
+        </footer>
+      </section>
+      <aside>
+        <div class="bar">
+          <h2 data-en="Margin notes">眉批</h2>
+          <span id="count"></span> <button id="prev" aria-label="上一处">↑</button
+          ><button id="next" aria-label="下一处">↓</button>
+        </div>
+        <div id="note"></div>
+        <section class="index">
+          <div class="caps">
+            <span data-en="In this draft">本稿各处</span
+            ><button id="export" data-en="Notes ↓">导出批注 ↓</button>
+          </div>
+          <div id="list"></div>
+        </section>
+        <details id="settings">
+          <summary data-en="Reading options">校稿设置</summary>
+          <label class="option"
+            ><input type="checkbox" id="protect" checked /><span
+              data-en="Skip common Markdown code, links and quotations"
+              >略过常见 Markdown 代码、链接和引语</span
+            ></label
+          >
+          <label for="watch" data-en="Watch words · one per line, up to 24"
+            >额外留意的词，每行一个，最多 24 个</label
+          >
+          <textarea id="watch" rows="3" placeholder="协同 / synergy"></textarea>
+          <div class="split">
+            <button id="restore" data-en="Show dismissed">恢复已略过</button
+            ><button id="apply" class="dark" data-en="Apply">应用</button>
+          </div>
+        </details>
+      </aside>
+    </main>
+    <p id="message" role="status" aria-live="polite"></p>
+    <noscript>请启用 JavaScript。 Enable JavaScript to read this draft.</noscript>
+    <script src="proof.js"></script>
+    <script src="desk.js"></script>
+  </body>
+</html>
